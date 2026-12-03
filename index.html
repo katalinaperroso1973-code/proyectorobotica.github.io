@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El arte de imprimir en 3D</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --dark: #071a35;
+  --blue: #1264b5;
+  --cyan: #38c9ed;
+  --light: #e8f8ff;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #f0faff;
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+header {
+  background: linear-gradient(135deg, #071a35, #0875bd, #38c9ed);
+  color: white;
+  min-height: 90vh;
+  padding: 25px 8%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+nav {
+  position: absolute;
+  top: 25px;
+  left: 8%;
+  right: 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 5;
+}
+
+.logo {
+  font-family: 'Outfit';
+  font-size: 23px;
+  font-weight: 800;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.hero {
+  max-width: 750px;
+  position: relative;
+  z-index: 2;
+  animation: appear 1s ease;
+}
+
+.hero span {
+  background: #ffffff25;
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-family: 'Outfit';
+  font-size: clamp(45px, 7vw, 85px);
+  line-height: 1.05;
+  margin: 25px 0;
+}
+
+.hero h1 strong {
+  color: #79e5ff;
+}
+
+.hero p {
+  font-size: 19px;
+  max-width: 600px;
+  line-height: 1.7;
+  color: #e2f6ff;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 28px;
+  background: white;
+  color: #0875bd;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 900;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #001b3d55;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff12;
+  border: 1px solid #ffffff30;
+  animation: float 6s infinite ease-in-out;
+}
+
+.b1 { width: 230px; height: 230px; right: 10%; top: 20%; }
+.b2 { width: 100px; height: 100px; right: 30%; bottom: 10%; animation-delay: 1s; }
+.b3 { width: 160px; height: 160px; right: 2%; bottom: 5%; animation-delay: 2s; }
+
+section {
+  padding: 90px 8%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title span {
+  color: #119aca;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.section-title h2 {
+  font-family: 'Outfit';
+  font-size: clamp(30px, 5vw, 48px);
+  margin-top: 10px;
+}
+
+.section-title p {
+  color: #637d96;
+  margin-top: 12px;
+}
+
+.machine {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.machine-image {
+  background: linear-gradient(145deg, #d8f4ff, #a4e4fa);
+  border-radius: 30px;
+  min-height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  font-size: 100px;
+}
+
+.machine-info h3 {
+  font-family: 'Outfit';
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.machine-info p {
+  line-height: 1.9;
+  color: #526b82;
+  margin-bottom: 15px;
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.spec {
+  background: white;
+  padding: 17px;
+  border-radius: 15px;
+  border-left: 4px solid var(--cyan);
+}
+
+.spec b {
+  display: block;
+  color: #0875bd;
+  font-size: 18px;
+}
+
+.spec small {
+  color: #70879c;
+}
+
+.steps {
+  background: #071a35;
+  color: white;
+}
+
+.steps .section-title h2 {
+  color: white;
+}
+
+.steps .section-title p {
+  color: #b4d8ec;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.step {
+  background: #112e50;
+  border: 1px solid #24547b;
+  border-radius: 20px;
+  padding: 25px;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.step:hover {
+  transform: translateY(-9px);
+  background: #17446e;
+}
+
+.step .number {
+  font-size: 35px;
+  font-family: 'Outfit';
+  font-weight: 900;
+  color: #42d5f5;
+}
+
+.step h3 {
+  margin: 15px 0;
+  font-size: 20px;
+}
+
+.step p {
+  color: #c0d8e9;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.slicer {
+  background: linear-gradient(180deg, #eaf9ff, white);
+}
+
+.slicer-box {
+  background: white;
+  padding: 35px;
+  border-radius: 25px;
+  box-shadow: 0 12px 40px #17446e12;
+  max-width: 900px;
+  margin: auto;
+}
+
+.slicer-box h3 {
+  font-family: 'Outfit';
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.slicer-box p {
+  color: #60788c;
+  line-height: 1.9;
+}
+
+.interactive {
+  margin-top: 30px;
+  background: #e7f8ff;
+  padding: 25px;
+  border-radius: 20px;
+}
+
+.interactive button {
+  background: #0875bd;
+  border: none;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 25px;
+  margin: 5px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.interactive button:hover,
+.interactive button.active {
+  background: #071a35;
+}
+
+#stepDescription {
+  margin-top: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 15px;
+  min-height: 100px;
+}
+
+.figures {
+  background: white;
+}
+
+.figure-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.figure-card {
+  border-radius: 25px;
+  overflow: hidden;
+  background: #edf9ff;
+  box-shadow: 0 10px 35px #092b4a12;
+  transition: .3s;
+}
+
+.figure-card:hover {
+  transform: translateY(-8px);
+}
+
+.figure-image {
+  height: 280px;
+  background: linear-gradient(135deg, #c5edff, #e6faff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  overflow: hidden;
+}
+
+.figure-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 15px;
+}
+
+.figure-content {
+  padding: 27px;
+}
+
+.figure-content h3 {
+  font-family: 'Outfit';
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.figure-content p {
+  color: #60788c;
+  line-height: 1.8;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 15px;
+  background: #c8f2ff;
+  color: #0875bd;
+  padding: 7px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.conclusion {
+  background: linear-gradient(135deg, #0875bd, #38c9ed);
+  color: white;
+  text-align: center;
+}
+
+.conclusion h2 {
+  font-family: 'Outfit';
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.conclusion p {
+  max-width: 750px;
+  margin: auto;
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+footer {
+  background: #071a35;
+  color: #a9c8dc;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+
+@keyframes float {
+  50% { transform: translateY(-25px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:850px) {
+  .timeline { grid-template-columns: repeat(2, 1fr); }
+  .machine { grid-template-columns: 1fr; }
+}
+
+@media(max-width:600px) {
+  nav a { margin-left: 8px; font-size: 11px; }
+  .logo { font-size: 17px; }
+  header { min-height: 80vh; }
+  section { padding: 65px 6%; }
+  .timeline { grid-template-columns: 1fr; }
+  .figure-grid { grid-template-columns: 1fr; }
+  .machine-image { min-height: 240px; }
+}
+</style>
+</head>
+
+<body>
+
+<header id="inicio">
+  <nav>
+    <div class="logo">3D WORLD ◈</div>
+    <div>
+      <a href="#maquina">Máquina</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#figuras">Figuras</a>
+    </div>
+  </nav>
+
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+
+  <div class="hero">
+    <span>TECNOLOGÍA · CREATIVIDAD · INNOVACIÓN</span>
+    <h1>Del diseño a la <strong>realidad.</strong></h1>
+    <p>
+      Descubre cómo funciona la impresión 3D y cómo una máquina
+      puede transformar un modelo digital en un objeto físico
+      mediante capas de material.
+    </p>
+    <a href="#maquina" class="btn">Explorar el proyecto ↓</a>
+  </div>
+</header>
+
+<section id="maquina">
+  <div class="section-title">
+    <span>Nuestra herramienta</span>
+    <h2>La máquina que lo hace posible</h2>
+    <p>Conociendo el equipo utilizado en el proyecto.</p>
+  </div>
+
+  <div class="machine">
+    <div class="machine-image">🖨️</div>
+
+    <div class="machine-info">
+      <h3>Elegoo Centauri Carbon 2</h3>
+      <p>
+        Es una impresora 3D que utiliza tecnología FDM
+        (modelado por deposición fundida). Su funcionamiento
+        consiste en calentar un filamento plástico y depositarlo
+        de manera controlada para construir objetos capa por capa.
+      </p>
+      <p>
+        El proceso comienza con un modelo digital que se prepara
+        mediante un programa especializado antes de enviarlo
+        a la impresora.
+      </p>
+
+      <div class="specs">
+        <div class="spec">
+          <b>FDM</b>
+          <small>Tecnología de impresión</small>
+        </div>
+        <div class="spec">
+          <b>Filamento</b>
+          <small>Material de impresión</small>
+        </div>
+        <div class="spec">
+          <b>Capas</b>
+          <small>Construcción del objeto</small>
+        </div>
+        <div class="spec">
+          <b>3D</b>
+          <small>Impresión tridimensional</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="proceso">
+  <div class="section-title">
+    <span>Conoce cada etapa</span>
+    <h2>¿Cómo se realiza una impresión 3D?</h2>
+    <p>Cuatro etapas fundamentales para convertir una idea en un objeto.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="step">
+      <div class="number">01</div>
+      <h3>Diseño digital</h3>
+      <p>
+        Se obtiene un modelo tridimensional, generalmente
+        en formato STL u otro formato compatible.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="number">02</div>
+      <h3>Preparación en el slicer</h3>
+      <p>
+        El modelo se importa al programa de laminado,
+        donde se ajustan parámetros como la altura de capa,
+        los soportes y el relleno.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="number">03</div>
+      <h3>Laminado</h3>
+      <p>
+        El programa divide el modelo en capas y genera
+        instrucciones G-code que indican a la impresora
+        cómo realizar el trabajo.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="number">04</div>
+      <h3>Impresión final</h3>
+      <p>
+        La máquina sigue las instrucciones, deposita
+        el material capa por capa y construye la figura.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="slicer">
+  <div class="section-title">
+    <span>El cerebro del proceso</span>
+    <h2>¿Qué es un Slicer?</h2>
+    <p>El programa que conecta el diseño con la impresora.</p>
+  </div>
+
+  <div class="slicer-box">
+    <h3>Software de laminado 3D</h3>
+    <p>
+      Un slicer es un programa que transforma un modelo
+      tridimensional en instrucciones que la impresora
+      puede interpretar. Permite configurar diferentes
+      características para obtener un resultado adecuado.
+    </p>
+
+    <div class="interactive">
+      <h3>Explora sus funciones</h3>
+      <p>Selecciona una opción para conocer su utilidad:</p>
+
+      <div>
+        <button class="active" onclick="showInfo(0,this)">Altura de capa</button>
+        <button onclick="showInfo(1,this)">Relleno</button>
+        <button onclick="showInfo(2,this)">Soportes</button>
+        <button onclick="showInfo(3,this)">Temperatura</button>
+      </div>
+
+      <div id="stepDescription">
+        <b>Altura de capa</b>
+        <p>Determina el grosor de cada capa de impresión.
+        Influye en el nivel de detalle y el tiempo necesario
+        para completar la figura.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="figures" id="figuras">
+  <div class="section-title">
+    <span>Resultados del proyecto</span>
+    <h2>De la pantalla a nuestras manos</h2>
+    <p>Dos ejemplos de figuras elaboradas mediante impresión 3D.</p>
+  </div>
+
+  <div class="figure-grid">
+
+    <div class="figure-card">
+      <div class="figure-image">
+        <img src="figura1.jpg" alt="Primera figura impresa en 3D"
+        onerror="this.style.display='none';">
+      </div>
+      <div class="figure-content">
+        <h3>Figura 01</h3>
+        <p>
+          Esta figura fue elaborada mediante impresión 3D.
+          Su modelo digital fue preparado en el programa
+          slicer para establecer las instrucciones necesarias
+          antes de comenzar la fabricación.
+        </p>
+        <span class="tag">IMPRESIÓN 3D</span>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <div class="figure-image">
+        <img src="baby-yoda.jpg" alt="Figura Baby Yoda impresa en 3D"
+        onerror="this.style.display='none';">
+      </div>
+      <div class="figure-content">
+        <h3>Baby Yoda</h3>
+        <p>
+          Esta figura representa a Grogu, personaje conocido
+          como Baby Yoda. Su diseño tridimensional fue
+          preparado para que la impresora pudiera reproducir
+          sus formas y detalles mediante capas de filamento.
+        </p>
+        <span class="tag">MODELO TRIDIMENSIONAL</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="conclusion">
+  <h2>La tecnología convierte ideas en realidad.</h2>
+  <p>
+    La impresión 3D demuestra cómo el diseño digital,
+    el software y la ingeniería pueden trabajar juntos
+    para crear objetos físicos. Cada figura representa
+    un proceso en el que la creatividad y la tecnología
+    se unen para obtener un resultado tangible.
+  </p>
+</section>
+
+<footer>
+  <p>3D WORLD | Proyecto de impresión tridimensional</p>
+  <p>Elegoo Centauri Carbon 2 · Tecnología FDM</p>
+</footer>
+
+<script>
+const descriptions = [
+  {
+    title: "Altura de capa",
+    text: "Determina el grosor de cada capa de impresión. Influye en el nivel de detalle y el tiempo necesario para completar la figura."
+  },
+  {
+    title: "Relleno",
+    text: "Establece la estructura interna de la figura. Permite controlar cuánto material se utiliza en su interior y su resistencia."
+  },
+  {
+    title: "Soportes",
+    text: "Son estructuras temporales que ayudan a imprimir partes suspendidas o salientes que necesitan apoyo durante la fabricación."
+  },
+  {
+    title: "Temperatura",
+    text: "Controla el calor necesario para fundir el filamento y mantener una deposición adecuada del material."
+  }
+];
+
+function showInfo(index, button) {
+  document.querySelectorAll(".interactive button")
+    .forEach(b => b.classList.remove("active"));
+
+  button.classList.add("active");
+
+  const info = descriptions[index];
+
+  document.getElementById("stepDescription").innerHTML =
+    `<b>${info.title}</b><p>${info.text}</p>`;
+}
+</script>
+
+</body>
+</html>
